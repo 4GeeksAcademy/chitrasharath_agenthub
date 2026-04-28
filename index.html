@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgentHub Admin</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            zIndex: {
+              60: "60",
+            },
+            minHeight: {
+              60: "15rem",
+            },
+            fontFamily: {
+              sans: ['"IBM Plex Sans"', "sans-serif"],
+              mono: ['"IBM Plex Mono"', "monospace"],
+            },
+            colors: {
+              brand: {
+                50: "#eef2ff",
+                100: "#e0e7ff",
+                500: "#6366f1",
+                600: "#4f46e5",
+                700: "#4338ca",
+                900: "#1e1b4b",
+              },
+              surface: {
+                light: "#f8fafc",
+                dark: "#0f172a",
+                card: "#ffffff",
+                cardDark: "#1e293b",
+              },
+              status: {
+                active: "#22c55e",
+                inactive: "#94a3b8",
+                pending: "#f59e0b",
+                error: "#ef4444",
+                warning: "#f97316",
+                resolved: "#6366f1",
+              },
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="bg-surface-light font-sans text-slate-900 antialiased dark:bg-surface-dark dark:text-slate-100">
+    <div id="app-shell" class="flex h-screen overflow-hidden" data-theme="light">
+      <aside
+        id="sidebar"
+        class="fixed left-0 top-0 z-30 flex h-full w-16 flex-shrink-0 flex-col bg-slate-800 lg:w-60"
+      >
+        <div class="flex items-center justify-center gap-3 border-b border-slate-700 px-4 py-5 lg:justify-start">
+          <svg class="h-6 w-6 text-brand-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zm0 0v18m8-13.5l-8 4.5-8-4.5"
+            ></path>
+          </svg>
+          <span class="hidden text-lg font-semibold text-white lg:inline">AgentHub</span>
+        </div>
+
+        <nav aria-label="Main navigation" class="flex-1 px-2 py-4 lg:px-3">
+          <ul class="space-y-1">
+            <li>
+              <a
+                href="#"
+                data-page-link
+                data-page="dashboard"
+                class="group flex items-center justify-center gap-3 rounded-md px-3 py-2 text-sm text-slate-300 transition-colors duration-150 hover:bg-slate-700 hover:text-white lg:justify-start"
+              >
+                <svg class="h-5 w-5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75h7.5v7.5h-7.5v-7.5zm0 9h7.5v7.5h-7.5v-7.5zm9-9h7.5v7.5h-7.5v-7.5zm0 9h7.5v7.5h-7.5v-7.5z"></path>
+                </svg>
+                <span class="hidden lg:inline">Dashboard</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="#"
+                data-page-link
+                data-page="user-management"
+                class="group flex items-center justify-center gap-3 rounded-md px-3 py-2 text-sm text-slate-300 transition-colors duration-150 hover:bg-slate-700 hover:text-white lg:justify-start"
+              >
+                <svg class="h-5 w-5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M17.982 18.725A7.488 7.488 0 0012 15.75a7.488 7.488 0 00-5.982 2.975m11.964 0a9 9 0 10-11.964 0m11.964 0A8.966 8.966 0 0112 21a8.966 8.966 0 01-5.982-2.275M15 9.75a3 3 0 11-6 0 3 3 0 016 0z"
+                  ></path>
+                </svg>
+                <span class="hidden lg:inline">User Management</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="#"
+                data-page-link
+                data-page="agent-management"
+                class="group flex items-center justify-center gap-3 rounded-md px-3 py-2 text-sm text-slate-300 transition-colors duration-150 hover:bg-slate-700 hover:text-white lg:justify-start"
+              >
+                <svg class="h-5 w-5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M9 3v3m6-3v3M9 18v3m6-3v3M3 9h3m12 0h3M3 15h3m12 0h3M7.5 7.5h9v9h-9v-9z"
+                  ></path>
+                </svg>
+                <span class="hidden lg:inline">Agent Management</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="#"
+                data-page-link
+                data-page="skills"
+                class="group flex items-center justify-center gap-3 rounded-md px-3 py-2 text-sm text-slate-300 transition-colors duration-150 hover:bg-slate-700 hover:text-white lg:justify-start"
+              >
+                <svg class="h-5 w-5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M9.813 15.904L9 18.75l-1.813-2.846a4.5 4.5 0 01-2.146-2.146L2.25 12l2.846-1.813a4.5 4.5 0 012.146-2.146L9 5.25l.813 2.846a4.5 4.5 0 012.146 2.146L14.75 12l-2.846 1.813a4.5 4.5 0 01-2.091 2.091zM18 6.75h.008v.008H18V6.75zm0 10.5h.008v.008H18v-.008z"
+                  ></path>
+                </svg>
+                <span class="hidden lg:inline">Skills</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="#"
+                data-page-link
+                data-page="agent-contracts"
+                class="group flex items-center justify-center gap-3 rounded-md px-3 py-2 text-sm text-slate-300 transition-colors duration-150 hover:bg-slate-700 hover:text-white lg:justify-start"
+              >
+                <svg class="h-5 w-5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M19.5 21V6.75A2.25 2.25 0 0017.25 4.5h-10.5A2.25 2.25 0 004.5 6.75V21m15 0h-15m15 0h1.5m-16.5 0H3m7.5-12h3m-3 3h3m-3 3h3"
+                  ></path>
+                </svg>
+                <span class="hidden lg:inline">Agent Contracts</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="#"
+                data-page-link
+                data-page="error-log"
+                class="group flex items-center justify-center gap-3 rounded-md px-3 py-2 text-sm text-slate-300 transition-colors duration-150 hover:bg-slate-700 hover:text-white lg:justify-start"
+              >
+                <svg class="h-5 w-5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M12 9v3.75m0 3.75h.008v.008H12v-.008zM10.34 3.94l-7.75 13.424A1.5 1.5 0 003.89 19.5h16.22a1.5 1.5 0 001.299-2.136L13.66 3.94a1.5 1.5 0 00-2.598 0z"
+                  ></path>
+                </svg>
+                <span class="hidden lg:inline">Error Log</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <footer class="border-t border-slate-700 px-4 py-3 text-center lg:text-left">
+          <span class="font-mono text-xs text-slate-500">v1.0.0</span>
+        </footer>
+      </aside>
+
+      <div id="content-area" class="ml-16 flex h-screen flex-1 flex-col overflow-hidden lg:ml-60">
+        <header
+          id="topbar"
+          class="sticky top-0 z-20 flex items-center justify-between border-b border-slate-200 bg-white px-6 py-4 dark:border-slate-700 dark:bg-slate-800"
+        >
+          <h1 id="page-title" class="text-xl font-semibold text-slate-900 dark:text-slate-100">Dashboard</h1>
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label="Toggle dark mode"
+            class="rounded-md p-2 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-700 dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-slate-200"
+          >
+            <svg id="icon-sun" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M12 3v2.25M12 18.75V21M4.72 4.72l1.59 1.59M17.69 17.69l1.59 1.59M3 12h2.25M18.75 12H21M4.72 19.28l1.59-1.59M17.69 6.31l1.59-1.59M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"
+              ></path>
+            </svg>
+            <svg id="icon-moon" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M21.752 15.002A9.718 9.718 0 0118 15.75 9.75 9.75 0 118.25 6a9.718 9.718 0 00.748 3.752 9.734 9.734 0 0012.754 5.25z"
+              ></path>
+            </svg>
+          </button>
+        </header>
+
+        <main id="page-container" class="flex-1 overflow-y-auto p-6 lg:p-8">
+          <section data-page="dashboard">
+            <div id="dashboard-metrics" class="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4"></div>
+
+            <article
+              class="min-h-60 rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-800"
+              aria-label="Weekly activity chart"
+            >
+              <h2 class="mb-4 text-sm font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Weekly Activity Chart
+              </h2>
+              <div
+                class="flex min-h-60 items-center justify-center rounded-lg border-2 border-dashed border-slate-300 bg-slate-50 text-center dark:border-slate-600 dark:bg-slate-900/50"
+              >
+                <p class="text-sm uppercase tracking-[0.2em] text-slate-400 dark:text-slate-500">Weekly activity chart</p>
+              </div>
+            </article>
+          </section>
+
+          <section data-page="user-management" class="hidden">
+            <div class="overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800">
+              <table class="w-full table-fixed text-sm">
+                <thead class="bg-slate-50 dark:bg-slate-900/50">
+                  <tr>
+                    <th class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">Name</th>
+                    <th class="hidden px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400 lg:table-cell">Email</th>
+                    <th class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">Plan</th>
+                    <th class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">Status</th>
+                    <th class="w-20 px-4 py-3 text-right text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="users-table-body"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section data-page="agent-management" class="hidden">
+            <div class="overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800">
+              <table class="w-full table-fixed text-sm">
+                <thead class="bg-slate-50 dark:bg-slate-900/50">
+                  <tr>
+                    <th class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">Name</th>
+                    <th class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">Owner</th>
+                    <th class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">Status</th>
+                    <th class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">Skills</th>
+                    <th class="w-20 px-4 py-3 text-right text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="agents-table-body"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section data-page="skills" class="hidden">
+            <div id="skills-grid" class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4"></div>
+          </section>
+
+          <section data-page="agent-contracts" class="hidden">
+            <div class="overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800">
+              <table class="w-full table-fixed text-sm">
+                <thead class="bg-slate-50 dark:bg-slate-900/50">
+                  <tr>
+                    <th class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">Client</th>
+                    <th class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">Agent</th>
+                    <th class="hidden px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400 lg:table-cell">Contracted Skills</th>
+                    <th class="hidden px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400 md:table-cell">Start Date</th>
+                    <th class="hidden px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400 md:table-cell">End Date</th>
+                    <th class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">Amount Paid</th>
+                    <th class="w-20 px-4 py-3 text-right text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="contracts-table-body"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section data-page="error-log" class="hidden">
+            <div class="overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800">
+              <table class="w-full table-fixed text-sm">
+                <thead class="bg-slate-50 dark:bg-slate-900/50">
+                  <tr>
+                    <th class="hidden px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400 md:table-cell">Timestamp</th>
+                    <th class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">Agent</th>
+                    <th class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">Error Type</th>
+                    <th class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">Description</th>
+                    <th class="w-20 px-4 py-3 text-right text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="errors-table-body"></tbody>
+              </table>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <div id="modal-user-detail" data-modal="user-detail" class="fixed inset-0 z-50 hidden">
+      <div data-modal-overlay class="flex h-full items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm">
+        <div class="z-60 w-full max-w-lg overflow-hidden rounded-2xl bg-white shadow-2xl dark:bg-slate-800" role="dialog" aria-modal="true" aria-labelledby="user-modal-title">
+          <div class="flex items-center justify-between border-b border-slate-200 px-6 py-4 dark:border-slate-700">
+            <h2 id="user-modal-title" class="text-lg font-semibold text-slate-900 dark:text-slate-100">User Detail</h2>
+            <button type="button" data-close-modal aria-label="Close user detail" class="rounded-md p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-700 dark:hover:text-slate-300">✕</button>
+          </div>
+          <div id="user-modal-content" class="space-y-3 px-6 py-5"></div>
+          <div class="flex justify-end border-t border-slate-200 px-6 py-4 dark:border-slate-700">
+            <button type="button" data-close-modal class="rounded-md bg-slate-900 px-4 py-2 text-sm text-white transition hover:bg-slate-700 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-300">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="modal-agent-configure" data-modal="agent-configure" class="fixed inset-0 z-50 hidden">
+      <div data-modal-overlay class="flex h-full items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm">
+        <div class="z-60 w-full max-w-lg overflow-hidden rounded-2xl bg-white shadow-2xl dark:bg-slate-800" role="dialog" aria-modal="true" aria-labelledby="agent-modal-title">
+          <div class="flex items-center justify-between border-b border-slate-200 px-6 py-4 dark:border-slate-700">
+            <h2 id="agent-modal-title" class="text-lg font-semibold text-slate-900 dark:text-slate-100">Configure Agent</h2>
+            <button type="button" data-close-modal aria-label="Close configure modal" class="rounded-md p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-700 dark:hover:text-slate-300">✕</button>
+          </div>
+          <div class="space-y-3 px-6 py-5">
+            <p id="agent-modal-subtitle" class="text-sm text-slate-500 dark:text-slate-400"></p>
+            <textarea id="agent-config-textarea" class="h-48 w-full resize-none rounded-lg border border-slate-200 bg-slate-50 p-3 font-mono text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"></textarea>
+          </div>
+          <div class="flex justify-end gap-3 border-t border-slate-200 px-6 py-4 dark:border-slate-700">
+            <button type="button" data-close-modal class="rounded-md border border-slate-300 px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-700">Cancel</button>
+            <button id="save-config-btn" type="button" class="rounded-md bg-brand-600 px-4 py-2 text-sm text-white hover:bg-brand-700">Save Configuration</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="modal-skill-detail" data-modal="skill-detail" class="fixed inset-0 z-50 hidden">
+      <div data-modal-overlay class="flex h-full items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm">
+        <div class="z-60 w-full max-w-lg overflow-hidden rounded-2xl bg-white shadow-2xl dark:bg-slate-800" role="dialog" aria-modal="true" aria-labelledby="skill-modal-title">
+          <div class="flex items-center justify-between border-b border-slate-200 px-6 py-4 dark:border-slate-700">
+            <h2 id="skill-modal-title" class="text-lg font-semibold text-slate-900 dark:text-slate-100">Skill Detail</h2>
+            <button type="button" data-close-modal aria-label="Close skill detail" class="rounded-md p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-700 dark:hover:text-slate-300">✕</button>
+          </div>
+          <div id="skill-modal-content" class="space-y-3 px-6 py-5"></div>
+          <div class="flex justify-end border-t border-slate-200 px-6 py-4 dark:border-slate-700">
+            <button type="button" data-close-modal class="rounded-md bg-slate-900 px-4 py-2 text-sm text-white transition hover:bg-slate-700 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-300">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="modal-contract-detail" data-modal="contract-detail" class="fixed inset-0 z-50 hidden">
+      <div data-modal-overlay class="flex h-full items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm">
+        <div class="z-60 w-full max-w-lg overflow-hidden rounded-2xl bg-white shadow-2xl dark:bg-slate-800" role="dialog" aria-modal="true" aria-labelledby="contract-modal-title">
+          <div class="flex items-center justify-between border-b border-slate-200 px-6 py-4 dark:border-slate-700">
+            <h2 id="contract-modal-title" class="text-lg font-semibold text-slate-900 dark:text-slate-100">Contract Detail</h2>
+            <button type="button" data-close-modal aria-label="Close contract detail" class="rounded-md p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-700 dark:hover:text-slate-300">✕</button>
+          </div>
+          <div id="contract-modal-content" class="space-y-3 px-6 py-5"></div>
+          <div class="flex justify-end border-t border-slate-200 px-6 py-4 dark:border-slate-700">
+            <button type="button" data-close-modal class="rounded-md bg-slate-900 px-4 py-2 text-sm text-white transition hover:bg-slate-700 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-300">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="modal-error-detail" data-modal="error-detail" class="fixed inset-0 z-50 hidden">
+      <div data-modal-overlay class="flex h-full items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm">
+        <div class="z-60 w-full max-w-lg overflow-hidden rounded-2xl bg-white shadow-2xl dark:bg-slate-800" role="dialog" aria-modal="true" aria-labelledby="error-modal-title">
+          <div class="flex items-center justify-between border-b border-slate-200 px-6 py-4 dark:border-slate-700">
+            <h2 id="error-modal-title" class="text-lg font-semibold text-slate-900 dark:text-slate-100">Error Detail</h2>
+            <button type="button" data-close-modal aria-label="Close error detail" class="rounded-md p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-700 dark:hover:text-slate-300">✕</button>
+          </div>
+          <div id="error-modal-content" class="space-y-3 px-6 py-5"></div>
+          <div class="flex justify-end border-t border-slate-200 px-6 py-4 dark:border-slate-700">
+            <button type="button" data-close-modal class="rounded-md bg-slate-900 px-4 py-2 text-sm text-white transition hover:bg-slate-700 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-300">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const data = {
+        metrics: {
+          totalRevenue: "$45,180",
+          discountLosses: "$3,140",
+          activeAgents: 14,
+          failingAgents: 3,
+        },
+        users: [
+          {
+            id: "user-aria",
+            name: "Aria Voss",
+            email: "aria.voss@techlane.io",
+            plan: "Enterprise",
+            status: "Active",
+            joinDate: "2024-10-03",
+            lastActive: "2025-06-13",
+          },
+          {
+            id: "user-marcus",
+            name: "Marcus Delgado",
+            email: "m.delgado@buildfast.co",
+            plan: "Pro",
+            status: "Active",
+            joinDate: "2024-11-19",
+            lastActive: "2025-06-14",
+          },
+          {
+            id: "user-priya",
+            name: "Priya Nair",
+            email: "priya.n@synergize.com",
+            plan: "Starter",
+            status: "Inactive",
+            joinDate: "2025-01-08",
+            lastActive: "2025-05-23",
+          },
+          {
+            id: "user-joel",
+            name: "Joel Tran",
+            email: "joel.t@quantumleap.ai",
+            plan: "Pro",
+            status: "Pending",
+            joinDate: "2025-02-14",
+            lastActive: "2025-06-10",
+          },
+          {
+            id: "user-sofia",
+            name: "Sofia Mendes",
+            email: "s.mendes@clarityhq.com",
+            plan: "Enterprise",
+            status: "Active",
+            joinDate: "2024-09-27",
+            lastActive: "2025-06-14",
+          },
+        ],
+        skills: [
+          {
+            id: "skill-data-analysis",
+            name: "Data Analysis",
+            description: "Processes structured data and extracts actionable insights",
+            tooltip:
+              "A skill that enables an agent to ingest CSV, JSON, or database-sourced data and produce trend summaries, anomaly flags, and structured insight reports.",
+            agentCount: 2,
+            createdDate: "2024-09-10",
+          },
+          {
+            id: "skill-customer-support",
+            name: "Customer Support",
+            description: "Handles inbound queries and routes tickets intelligently",
+            tooltip:
+              "Equips the agent to classify incoming support requests, draft resolution responses, and escalate issues based on sentiment and priority rules.",
+            agentCount: 1,
+            createdDate: "2024-10-04",
+          },
+          {
+            id: "skill-code-review",
+            name: "Code Review",
+            description: "Analyzes code for bugs, style issues, and security flaws",
+            tooltip:
+              "Allows the agent to statically inspect source code, flag anti-patterns, identify potential vulnerabilities, and suggest idiomatic rewrites.",
+            agentCount: 1,
+            createdDate: "2024-11-12",
+          },
+          {
+            id: "skill-report-generation",
+            name: "Report Generation",
+            description: "Compiles data summaries into formatted output documents",
+            tooltip:
+              "Enables the agent to take raw data or analysis results and produce formatted PDF or Markdown reports with charts, tables, and executive summaries.",
+            agentCount: 1,
+            createdDate: "2024-12-06",
+          },
+        ],
+        agents: [
+          {
+            id: "agent-nexus-7",
+            name: "Nexus-7",
+            ownerId: "user-aria",
+            status: "Active",
+            skills: ["Data Analysis", "Report Generation", "Email Drafting"],
+            config: '{\n  "model_version": "v3.2",\n  "temperature": 0.2,\n  "max_tokens": 2800,\n  "output_format": "markdown",\n  "connectors": ["warehouse", "finance"]\n}',
+          },
+          {
+            id: "agent-cipher",
+            name: "Cipher",
+            ownerId: "user-marcus",
+            status: "Degraded",
+            skills: ["Code Review", "Bug Detection"],
+            config: '{\n  "model_version": "v2.9",\n  "temperature": 0.1,\n  "max_tokens": 2200,\n  "lint_mode": "strict",\n  "security_ruleset": "enterprise"\n}',
+          },
+          {
+            id: "agent-lumina",
+            name: "Lumina",
+            ownerId: "user-sofia",
+            status: "Active",
+            skills: ["Customer Support", "Sentiment Analysis", "Ticket Routing"],
+            config: '{\n  "model_version": "v3.0",\n  "temperature": 0.5,\n  "max_tokens": 1800,\n  "tone": "empathetic",\n  "sla_target_minutes": 15\n}',
+          },
+          {
+            id: "agent-vertex",
+            name: "Vertex",
+            ownerId: "user-joel",
+            status: "Offline",
+            skills: ["Data Analysis", "Forecasting"],
+            config: '{\n  "model_version": "v1.8",\n  "temperature": 0.3,\n  "max_tokens": 2400,\n  "forecast_window_days": 30,\n  "seasonality": true\n}',
+          },
+        ],
+        contracts: [
+          {
+            id: "contract-1",
+            contractRef: "CTR-2025-001",
+            clientId: "user-aria",
+            agentId: "agent-nexus-7",
+            skills: ["Data Analysis", "Report Generation"],
+            startDate: "2025-01-15",
+            endDate: "2025-07-15",
+            amountPaid: "$11,600",
+            status: "Active",
+          },
+          {
+            id: "contract-2",
+            contractRef: "CTR-2025-002",
+            clientId: "user-marcus",
+            agentId: "agent-cipher",
+            skills: ["Code Review", "Bug Detection"],
+            startDate: "2025-02-01",
+            endDate: "2025-08-01",
+            amountPaid: "$9,160",
+            status: "Active",
+          },
+          {
+            id: "contract-3",
+            contractRef: "CTR-2025-003",
+            clientId: "user-sofia",
+            agentId: "agent-lumina",
+            skills: ["Customer Support", "Ticket Routing"],
+            startDate: "2025-03-10",
+            endDate: "2025-09-10",
+            amountPaid: "$13,280",
+            status: "Active",
+          },
+          {
+            id: "contract-4",
+            contractRef: "CTR-2025-004",
+            clientId: "user-joel",
+            agentId: "agent-vertex",
+            skills: ["Data Analysis", "Forecasting"],
+            startDate: "2025-04-01",
+            endDate: "2025-10-01",
+            amountPaid: "$11,140",
+            status: "Suspended",
+          },
+        ],
+        errors: [
+          {
+            id: "err-1",
+            timestamp: "2025-06-14 08:32:11",
+            agentId: "agent-cipher",
+            errorType: "Runtime",
+            shortDescription: "Unhandled exception during code review task execution",
+            fullMessage:
+              "TypeError: Cannot read properties of undefined (reading 'severity') while evaluating review pipeline at stage lintAggregator.",
+            taskId: "tsk-88912",
+            resolved: false,
+          },
+          {
+            id: "err-2",
+            timestamp: "2025-06-14 09:15:44",
+            agentId: "agent-vertex",
+            errorType: "Timeout",
+            shortDescription: "Agent failed to return a response within the 30s threshold",
+            fullMessage:
+              "TimeoutError: Worker exceeded 30000ms waiting for model response in forecastRequest handler.",
+            taskId: "tsk-88944",
+            resolved: false,
+          },
+          {
+            id: "err-3",
+            timestamp: "2025-06-14 10:02:07",
+            agentId: "agent-nexus-7",
+            errorType: "Data Error",
+            shortDescription: "Malformed input schema rejected by the data analysis module",
+            fullMessage:
+              "SchemaValidationError: Missing required key 'dimensions' in request payload for dataInsightEngine.",
+            taskId: "tsk-88961",
+            resolved: false,
+          },
+          {
+            id: "err-4",
+            timestamp: "2025-06-14 11:48:33",
+            agentId: "agent-cipher",
+            errorType: "Auth Failure",
+            shortDescription: "API token expired; downstream service returned 401",
+            fullMessage:
+              "AuthError: Upstream token invalid or expired while posting annotation summary to integration gateway.",
+            taskId: "tsk-88993",
+            resolved: false,
+          },
+          {
+            id: "err-5",
+            timestamp: "2025-06-14 13:07:59",
+            agentId: "agent-lumina",
+            errorType: "Rate Limit",
+            shortDescription: "Third-party CRM API rate limit exceeded; request queued",
+            fullMessage:
+              "RateLimitError: 429 from CRM sync endpoint. Retry scheduled in 60 seconds with backoff.",
+            taskId: "tsk-89035",
+            resolved: false,
+          },
+          {
+            id: "err-6",
+            timestamp: "2025-06-14 14:55:22",
+            agentId: "agent-vertex",
+            errorType: "Config Error",
+            shortDescription: "Agent configuration missing required model_version field",
+            fullMessage:
+              "ConfigError: Missing required key 'model_version' in runtime config. Agent execution aborted.",
+            taskId: "tsk-89072",
+            resolved: false,
+          },
+        ],
+      };
+
+      const state = {
+        currentPage: "dashboard",
+        theme: "light",
+        openDropdown: null,
+        openModal: null,
+        selectedAgentId: null,
+      };
+
+      const pageTitles = {
+        dashboard: "Dashboard",
+        "user-management": "User Management",
+        "agent-management": "Agent Management",
+        skills: "Skills",
+        "agent-contracts": "Agent Contracts",
+        "error-log": "Error Log",
+      };
+
+      const badgeClassMap = {
+        Active: "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400",
+        Inactive: "bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-400",
+        Pending: "bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400",
+        Degraded: "bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400",
+        Offline: "bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-300",
+        Runtime: "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400",
+        Timeout: "bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400",
+        "Auth Failure": "bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400",
+        "Data Error": "bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400",
+        "Rate Limit": "bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400",
+        "Config Error": "bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-300",
+        Resolved: "bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-400",
+      };
+
+      const badgeDotClassMap = {
+        Active: "bg-green-500",
+        Inactive: "bg-slate-400",
+        Pending: "bg-amber-500",
+        Degraded: "bg-orange-500",
+        Offline: "bg-slate-500",
+        Runtime: "bg-red-500",
+        Timeout: "bg-orange-500",
+        "Auth Failure": "bg-yellow-500",
+        "Data Error": "bg-blue-500",
+        "Rate Limit": "bg-purple-500",
+        "Config Error": "bg-slate-500",
+        Resolved: "bg-indigo-500",
+      };
+
+      const $ = (selector) => document.querySelector(selector);
+      const $$ = (selector) => Array.from(document.querySelectorAll(selector));
+
+      function getUserById(id) {
+        return data.users.find((user) => user.id === id);
+      }
+
+      function getAgentById(id) {
+        return data.agents.find((agent) => agent.id === id);
+      }
+
+      function renderStatusBadge(status) {
+        return `<span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium ${badgeClassMap[status] || badgeClassMap.Inactive}">
+          <span class="h-1.5 w-1.5 rounded-full ${badgeDotClassMap[status] || "bg-slate-400"}"></span>
+          <span>${status}</span>
+        </span>`;
+      }
+
+      function metricCardTemplate(metric) {
+        return `<article class="flex items-start gap-4 rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-800">
+          <div class="rounded-lg ${metric.iconBg} p-2.5">
+            ${metric.icon}
+          </div>
+          <div>
+            <p class="mb-1 text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">${metric.label}</p>
+            <p class="font-mono text-2xl font-medium text-slate-900 dark:text-slate-100">${metric.value}</p>
+          </div>
+        </article>`;
+      }
+
+      function renderDashboard() {
+        const activeAgents = data.agents.filter((agent) => agent.status === "Active").length;
+        const failingAgents = data.agents.filter((agent) => ["Degraded", "Offline"].includes(agent.status)).length;
+        const metrics = [
+          {
+            label: "Total Revenue",
+            value: data.metrics.totalRevenue,
+            iconBg: "bg-brand-50 dark:bg-brand-900/20",
+            icon: `<svg class="h-6 w-6 text-brand-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75h19.5m-16.5-7.5h13.5m-10.5-7.5h7.5M6.75 3v18m10.5-18v18"></path></svg>`,
+          },
+          {
+            label: "Discount Losses",
+            value: data.metrics.discountLosses,
+            iconBg: "bg-orange-50 dark:bg-orange-900/20",
+            icon: `<svg class="h-6 w-6 text-orange-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 14.25l6-6m-5.25-.75h.008v.008H9.75V7.5zm4.5 9h.008v.008H14.25V16.5z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5V6.75A2.25 2.25 0 015.25 4.5h3.75L12 7.5l3-3h3.75A2.25 2.25 0 0121 6.75v3.75l-3 3 3 3v3.75A2.25 2.25 0 0118.75 22.5h-3.75L12 19.5l-3 3H5.25A2.25 2.25 0 013 20.25V16.5l3-3-3-3z"></path></svg>`,
+          },
+          {
+            label: "Active Agents",
+            value: String(activeAgents),
+            iconBg: "bg-green-50 dark:bg-green-900/20",
+            icon: `<svg class="h-6 w-6 text-green-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3v3m6-3v3M9 18v3m6-3v3M3 9h3m12 0h3M3 15h3m12 0h3M7.5 7.5h9v9h-9v-9z"></path></svg>`,
+          },
+          {
+            label: "Failing Agents",
+            value: String(failingAgents),
+            iconBg: "bg-red-50 dark:bg-red-900/20",
+            icon: `<svg class="h-6 w-6 text-red-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m0 3.75h.008v.008H12v-.008zM10.34 3.94l-7.75 13.424A1.5 1.5 0 003.89 19.5h16.22a1.5 1.5 0 001.299-2.136L13.66 3.94a1.5 1.5 0 00-2.598 0z"></path></svg>`,
+          },
+        ];
+
+        $("#dashboard-metrics").innerHTML = metrics.map(metricCardTemplate).join("");
+      }
+
+      function renderUsersTable() {
+        const tbody = $("#users-table-body");
+        tbody.innerHTML = data.users
+          .map(
+            (user) => `<tr class="border-t border-slate-100 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-700/50">
+            <td class="px-4 py-3 text-slate-700 dark:text-slate-300">${user.name}</td>
+            <td class="hidden px-4 py-3 text-slate-700 dark:text-slate-300 lg:table-cell">${user.email}</td>
+            <td class="px-4 py-3 text-slate-700 dark:text-slate-300">${user.plan}</td>
+            <td class="px-4 py-3">${renderStatusBadge(user.status)}</td>
+            <td class="relative px-4 py-3 text-right">
+              <button type="button" aria-label="Open actions for ${user.name}" data-dropdown-trigger="users-${user.id}" class="rounded-md p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-700 dark:hover:text-slate-300">⋮</button>
+              <div data-dropdown-menu="users-${user.id}" role="menu" class="absolute right-4 z-40 mt-1 hidden w-40 rounded-lg border border-slate-200 bg-white py-1 shadow-lg dark:border-slate-700 dark:bg-slate-800">
+                <button type="button" role="menuitem" data-action="view-user" data-id="${user.id}" class="w-full px-4 py-2 text-left text-sm text-slate-700 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-700">View Detail</button>
+                <button type="button" role="menuitem" data-action="delete-user" data-id="${user.id}" class="w-full px-4 py-2 text-left text-sm text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-900/20">Delete</button>
+              </div>
+            </td>
+          </tr>`
+          )
+          .join("");
+      }
+
+      function renderAgentsTable() {
+        const tbody = $("#agents-table-body");
+        tbody.innerHTML = data.agents
+          .map((agent) => {
+            const owner = getUserById(agent.ownerId);
+            return `<tr class="border-t border-slate-100 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-700/50">
+              <td class="px-4 py-3 text-slate-700 dark:text-slate-300">${agent.name}</td>
+              <td class="px-4 py-3 text-slate-700 dark:text-slate-300">${owner ? owner.name : "Unknown"}</td>
+              <td class="px-4 py-3">${renderStatusBadge(agent.status)}</td>
+              <td class="px-4 py-3">
+                <button type="button" data-accordion-trigger="${agent.id}" aria-expanded="false" aria-label="Toggle skills for ${agent.name}" class="inline-flex items-center gap-1 text-brand-500 transition hover:text-brand-700">
+                  <span>${agent.skills.length} skills</span>
+                  <svg data-accordion-icon="${agent.id}" class="h-4 w-4 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25L12 15.75 4.5 8.25"></path></svg>
+                </button>
+              </td>
+              <td class="relative px-4 py-3 text-right">
+                <button type="button" aria-label="Open actions for ${agent.name}" data-dropdown-trigger="agents-${agent.id}" class="rounded-md p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-700 dark:hover:text-slate-300">⋮</button>
+                <div data-dropdown-menu="agents-${agent.id}" role="menu" class="absolute right-4 z-40 mt-1 hidden w-40 rounded-lg border border-slate-200 bg-white py-1 shadow-lg dark:border-slate-700 dark:bg-slate-800">
+                  <button type="button" role="menuitem" data-action="configure-agent" data-id="${agent.id}" class="w-full px-4 py-2 text-left text-sm text-slate-700 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-700">Configure</button>
+                  <button type="button" role="menuitem" data-action="delete-agent" data-id="${agent.id}" class="w-full px-4 py-2 text-left text-sm text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-900/20">Delete</button>
+                </div>
+              </td>
+            </tr>
+            <tr id="accordion-${agent.id}" class="hidden bg-slate-50 dark:bg-slate-900/30">
+              <td colspan="5" class="p-0">
+                <div data-accordion-content="${agent.id}" class="max-h-0 overflow-hidden px-4 transition-all duration-200">
+                  <ul class="flex flex-wrap py-3">
+                  ${agent.skills
+                    .map(
+                      (skill) => `<li class="mb-2 mr-2 inline-flex items-center rounded-md bg-brand-50 px-2.5 py-1 text-xs font-medium text-brand-700 dark:bg-brand-900/20 dark:text-brand-300">${skill}</li>`
+                    )
+                    .join("")}
+                  </ul>
+                </div>
+              </td>
+            </tr>`;
+          })
+          .join("");
+      }
+
+      function renderSkillsPage() {
+        const grid = $("#skills-grid");
+        grid.innerHTML = data.skills
+          .map((skill) => {
+            const relatedAgents = data.agents.filter((agent) => agent.skills.includes(skill.name));
+            return `<article class="group relative rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-800">
+              <div class="mb-3">
+                <svg class="h-8 w-8 text-brand-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-1.813-2.846a4.5 4.5 0 01-2.146-2.146L2.25 12l2.846-1.813a4.5 4.5 0 012.146-2.146L9 5.25l.813 2.846a4.5 4.5 0 012.146 2.146L14.75 12l-2.846 1.813a4.5 4.5 0 01-2.091 2.091z"></path>
+                </svg>
+              </div>
+              <h3 class="mb-1 text-sm font-semibold text-slate-900 dark:text-slate-100">${skill.name}</h3>
+              <p class="mb-3 text-xs leading-relaxed text-slate-500 dark:text-slate-400">${skill.description}</p>
+              <p class="text-xs font-medium text-brand-500">Enabled Agents: ${relatedAgents.length}</p>
+
+              <span role="tooltip" class="pointer-events-none absolute left-0 top-full z-50 mt-3 w-64 rounded-lg bg-slate-900 px-3 py-2 text-xs leading-relaxed text-white opacity-0 shadow-lg transition-opacity duration-200 group-hover:opacity-100 dark:bg-slate-700">
+                ${skill.tooltip}
+                <span class="absolute -top-1 left-5 h-2 w-2 rotate-45 bg-slate-900 dark:bg-slate-700"></span>
+              </span>
+
+              <div class="absolute right-3 top-3">
+                <button type="button" aria-label="Open actions for ${skill.name}" data-dropdown-trigger="skills-${skill.id}" class="rounded-md p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-700 dark:hover:text-slate-300">⋮</button>
+                <div data-dropdown-menu="skills-${skill.id}" role="menu" class="absolute right-0 z-40 mt-1 hidden w-40 rounded-lg border border-slate-200 bg-white py-1 shadow-lg dark:border-slate-700 dark:bg-slate-800">
+                  <button type="button" role="menuitem" data-action="view-skill" data-id="${skill.id}" class="w-full px-4 py-2 text-left text-sm text-slate-700 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-700">View detail</button>
+                  <button type="button" role="menuitem" data-action="delete-skill" data-id="${skill.id}" class="w-full px-4 py-2 text-left text-sm text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-900/20">Delete</button>
+                </div>
+              </div>
+            </article>`;
+          })
+          .join("");
+      }
+
+      function renderContractsTable() {
+        const tbody = $("#contracts-table-body");
+        tbody.innerHTML = data.contracts
+          .map((contract) => {
+            const client = getUserById(contract.clientId);
+            const agent = getAgentById(contract.agentId);
+            return `<tr class="border-t border-slate-100 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-700/50">
+              <td class="px-4 py-3 text-slate-700 dark:text-slate-300">${client ? client.name : "Unknown"}</td>
+              <td class="px-4 py-3 text-slate-700 dark:text-slate-300">${agent ? agent.name : "Unknown"}</td>
+              <td class="hidden px-4 py-3 text-slate-700 dark:text-slate-300 lg:table-cell">${contract.skills.join(", ")}</td>
+              <td class="hidden px-4 py-3 font-mono text-xs text-slate-600 dark:text-slate-300 md:table-cell">${contract.startDate}</td>
+              <td class="hidden px-4 py-3 font-mono text-xs text-slate-600 dark:text-slate-300 md:table-cell">${contract.endDate}</td>
+              <td class="px-4 py-3 font-mono text-slate-700 dark:text-slate-300">${contract.amountPaid}</td>
+              <td class="relative px-4 py-3 text-right">
+                <button type="button" aria-label="Open actions for ${contract.contractRef}" data-dropdown-trigger="contracts-${contract.id}" class="rounded-md p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-700 dark:hover:text-slate-300">⋮</button>
+                <div data-dropdown-menu="contracts-${contract.id}" role="menu" class="absolute right-4 z-40 mt-1 hidden w-40 rounded-lg border border-slate-200 bg-white py-1 shadow-lg dark:border-slate-700 dark:bg-slate-800">
+                  <button type="button" role="menuitem" data-action="view-contract" data-id="${contract.id}" class="w-full px-4 py-2 text-left text-sm text-slate-700 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-700">View detail</button>
+                </div>
+              </td>
+            </tr>`;
+          })
+          .join("");
+      }
+
+      function renderErrorsTable() {
+        const tbody = $("#errors-table-body");
+        tbody.innerHTML = data.errors
+          .map((error) => {
+            const agent = getAgentById(error.agentId);
+            const badgeLabel = error.resolved ? "Resolved" : error.errorType;
+            return `<tr class="border-t border-slate-100 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-700/50 ${
+              error.resolved ? "opacity-70" : ""
+            }">
+              <td class="hidden px-4 py-3 font-mono text-xs text-slate-500 dark:text-slate-400 md:table-cell">${error.timestamp}</td>
+              <td class="px-4 py-3 text-slate-700 dark:text-slate-300">${agent ? agent.name : "Unknown"}</td>
+              <td class="px-4 py-3">${renderStatusBadge(badgeLabel)}</td>
+              <td class="px-4 py-3 text-slate-700 dark:text-slate-300 ${error.resolved ? "line-through" : ""}">${error.shortDescription}</td>
+              <td class="relative px-4 py-3 text-right">
+                <button type="button" aria-label="Open actions for error ${error.id}" data-dropdown-trigger="errors-${error.id}" class="rounded-md p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-700 dark:hover:text-slate-300">⋮</button>
+                <div data-dropdown-menu="errors-${error.id}" role="menu" class="absolute right-4 z-40 mt-1 hidden w-44 rounded-lg border border-slate-200 bg-white py-1 shadow-lg dark:border-slate-700 dark:bg-slate-800">
+                  <button type="button" role="menuitem" data-action="view-error" data-id="${error.id}" class="w-full px-4 py-2 text-left text-sm text-slate-700 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-700">View detail</button>
+                  <button type="button" role="menuitem" data-action="resolve-error" data-id="${error.id}" class="w-full px-4 py-2 text-left text-sm text-indigo-600 hover:bg-indigo-50 dark:text-indigo-400 dark:hover:bg-indigo-900/20">Mark as resolved</button>
+                </div>
+              </td>
+            </tr>`;
+          })
+          .join("");
+      }
+
+      function renderAll() {
+        renderDashboard();
+        renderUsersTable();
+        renderAgentsTable();
+        renderSkillsPage();
+        renderContractsTable();
+        renderErrorsTable();
+        updateNavigationState();
+        updateThemeIcons();
+      }
+
+      function updateNavigationState() {
+        $$('[data-page-link]').forEach((link) => {
+          const isActive = link.dataset.page === state.currentPage;
+          if (isActive) {
+            link.setAttribute("aria-current", "page");
+          } else {
+            link.removeAttribute("aria-current");
+          }
+          link.classList.toggle("bg-brand-500", isActive);
+          link.classList.toggle("text-white", isActive);
+          link.classList.toggle("hover:bg-brand-600", isActive);
+          link.classList.toggle("hover:bg-slate-700", !isActive);
+        });
+        $("#page-title").textContent = pageTitles[state.currentPage] || "Dashboard";
+      }
+
+      function navigate(page) {
+        state.currentPage = page;
+        $$('section[data-page]').forEach((section) => {
+          section.classList.toggle("hidden", section.dataset.page !== page);
+        });
+        closeDropdown();
+        updateNavigationState();
+      }
+
+      function openDropdown(id) {
+        if (state.openDropdown === id) {
+          closeDropdown();
+          return;
+        }
+        closeDropdown();
+        const targetMenu = document.querySelector(`[data-dropdown-menu="${id}"]`);
+        if (targetMenu) {
+          targetMenu.classList.remove("hidden");
+          state.openDropdown = id;
+        }
+      }
+
+      function closeDropdown() {
+        if (!state.openDropdown) return;
+        const openMenu = document.querySelector(`[data-dropdown-menu="${state.openDropdown}"]`);
+        if (openMenu) openMenu.classList.add("hidden");
+        state.openDropdown = null;
+      }
+
+      function openModal(id) {
+        closeDropdown();
+        const modal = document.getElementById(id);
+        if (!modal) return;
+        modal.classList.remove("hidden");
+        state.openModal = id;
+        const focusable = modal.querySelector("button, textarea, [href], input, select");
+        if (focusable) focusable.focus();
+      }
+
+      function closeModal() {
+        if (!state.openModal) return;
+        const modal = document.getElementById(state.openModal);
+        if (modal) modal.classList.add("hidden");
+        state.openModal = null;
+      }
+
+      function trapFocusInModal(event) {
+        if (event.key !== "Tab" || !state.openModal) return;
+        const modal = document.getElementById(state.openModal);
+        if (!modal) return;
+
+        const focusable = Array.from(
+          modal.querySelectorAll("button, [href], textarea, input, select, [tabindex]:not([tabindex='-1'])")
+        ).filter((el) => !el.hasAttribute("disabled"));
+
+        if (!focusable.length) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        const isShift = event.shiftKey;
+
+        if (!isShift && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+
+        if (isShift && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        }
+      }
+
+      function persistThemePreference(theme) {
+        try {
+          window.localStorage.setItem("agenthub-theme", theme);
+        } catch (error) {
+          console.warn("Theme preference could not be saved", error);
+        }
+      }
+
+      function getThemePreference() {
+        try {
+          const savedTheme = window.localStorage.getItem("agenthub-theme");
+          return savedTheme === "dark" || savedTheme === "light" ? savedTheme : null;
+        } catch (error) {
+          console.warn("Theme preference could not be read", error);
+          return null;
+        }
+      }
+
+      function applyTheme(theme) {
+        state.theme = theme;
+        document.documentElement.classList.toggle("dark", theme === "dark");
+        document.documentElement.setAttribute("data-theme", theme);
+        $("#app-shell").setAttribute("data-theme", theme);
+        updateThemeIcons();
+      }
+
+      function initializeTheme() {
+        const savedTheme = getThemePreference();
+        applyTheme(savedTheme || "light");
+      }
+
+      function toggleTheme() {
+        const nextTheme = state.theme === "dark" ? "light" : "dark";
+        applyTheme(nextTheme);
+        persistThemePreference(nextTheme);
+      }
+
+      function updateThemeIcons() {
+        const isDark = state.theme === "dark";
+        $("#icon-sun").classList.toggle("hidden", isDark);
+        $("#icon-moon").classList.toggle("hidden", !isDark);
+      }
+
+      function toggleAccordion(agentId) {
+        const row = document.getElementById(`accordion-${agentId}`);
+        const content = document.querySelector(`[data-accordion-content="${agentId}"]`);
+        const trigger = document.querySelector(`[data-accordion-trigger="${agentId}"]`);
+        const icon = document.querySelector(`[data-accordion-icon="${agentId}"]`);
+        if (!row || !content || !trigger || !icon) return;
+        const willOpen = row.classList.contains("hidden");
+
+        if (willOpen) {
+          row.classList.remove("hidden");
+          requestAnimationFrame(() => {
+            content.classList.remove("max-h-0");
+            content.classList.add("max-h-40");
+          });
+        } else {
+          content.classList.remove("max-h-40");
+          content.classList.add("max-h-0");
+          setTimeout(() => {
+            row.classList.add("hidden");
+          }, 200);
+        }
+
+        trigger.setAttribute("aria-expanded", String(willOpen));
+        icon.classList.toggle("rotate-180", willOpen);
+      }
+
+      function populateUserModal(userId) {
+        const user = getUserById(userId);
+        if (!user) return;
+        const contractCount = data.contracts.filter((contract) => contract.clientId === user.id).length;
+        $("#user-modal-title").textContent = user.name;
+        $("#user-modal-content").innerHTML = `
+          <p class="text-sm text-slate-600 dark:text-slate-300"><span class="font-medium">Email:</span> ${user.email}</p>
+          <p class="text-sm text-slate-600 dark:text-slate-300"><span class="font-medium">Plan:</span> ${user.plan}</p>
+          <p class="text-sm text-slate-600 dark:text-slate-300"><span class="font-medium">Status:</span> ${user.status}</p>
+          <p class="text-sm text-slate-600 dark:text-slate-300"><span class="font-medium">Join Date:</span> ${user.joinDate}</p>
+          <p class="text-sm text-slate-600 dark:text-slate-300"><span class="font-medium">Last Active:</span> ${user.lastActive}</p>
+          <p class="text-sm text-slate-600 dark:text-slate-300"><span class="font-medium">Active Agent Contracts:</span> ${contractCount}</p>
+        `;
+      }
+
+      function populateAgentModal(agentId) {
+        const agent = getAgentById(agentId);
+        if (!agent) return;
+        state.selectedAgentId = agentId;
+        $("#agent-modal-title").textContent = `Configure ${agent.name}`;
+        $("#agent-modal-subtitle").textContent = `Editing runtime configuration for ${agent.name}.`;
+        $("#agent-config-textarea").value = agent.config;
+      }
+
+      function populateSkillModal(skillId) {
+        const skill = data.skills.find((item) => item.id === skillId);
+        if (!skill) return;
+        const agentNames = data.agents
+          .filter((agent) => agent.skills.includes(skill.name))
+          .map((agent) => agent.name)
+          .join(", ");
+
+        $("#skill-modal-title").textContent = skill.name;
+        $("#skill-modal-content").innerHTML = `
+          <p class="text-sm text-slate-600 dark:text-slate-300">${skill.description}</p>
+          <p class="text-sm text-slate-600 dark:text-slate-300"><span class="font-medium">Definition:</span> ${skill.tooltip}</p>
+          <p class="text-sm text-slate-600 dark:text-slate-300"><span class="font-medium">Agents using skill:</span> ${agentNames || "None"}</p>
+          <p class="text-sm text-slate-600 dark:text-slate-300"><span class="font-medium">Created:</span> ${skill.createdDate}</p>
+        `;
+      }
+
+      function populateContractModal(contractId) {
+        const contract = data.contracts.find((item) => item.id === contractId);
+        if (!contract) return;
+        const client = getUserById(contract.clientId);
+        const agent = getAgentById(contract.agentId);
+        $("#contract-modal-title").textContent = contract.contractRef;
+        $("#contract-modal-content").innerHTML = `
+          <p class="text-sm text-slate-600 dark:text-slate-300"><span class="font-medium">Client:</span> ${client ? client.name : "Unknown"}</p>
+          <p class="text-sm text-slate-600 dark:text-slate-300"><span class="font-medium">Agent:</span> ${agent ? agent.name : "Unknown"}</p>
+          <p class="text-sm text-slate-600 dark:text-slate-300"><span class="font-medium">Contracted Skills:</span> ${contract.skills.join(", ")}</p>
+          <p class="text-sm text-slate-600 dark:text-slate-300"><span class="font-medium">Date Range:</span> ${contract.startDate} to ${contract.endDate}</p>
+          <p class="text-sm text-slate-600 dark:text-slate-300"><span class="font-medium">Amount:</span> ${contract.amountPaid}</p>
+          <p class="text-sm text-slate-600 dark:text-slate-300"><span class="font-medium">Status:</span> ${contract.status}</p>
+        `;
+      }
+
+      function populateErrorModal(errorId) {
+        const error = data.errors.find((item) => item.id === errorId);
+        if (!error) return;
+        const agent = getAgentById(error.agentId);
+        $("#error-modal-title").textContent = `Error ${error.id.toUpperCase()}`;
+        $("#error-modal-content").innerHTML = `
+          <p class="text-sm text-slate-600 dark:text-slate-300"><span class="font-medium">Timestamp:</span> ${error.timestamp}</p>
+          <p class="text-sm text-slate-600 dark:text-slate-300"><span class="font-medium">Agent:</span> ${agent ? agent.name : "Unknown"}</p>
+          <p class="text-sm text-slate-600 dark:text-slate-300"><span class="font-medium">Error Type:</span> ${error.errorType}</p>
+          <p class="text-sm text-slate-600 dark:text-slate-300"><span class="font-medium">Task ID:</span> ${error.taskId}</p>
+          <p class="text-sm text-slate-600 dark:text-slate-300"><span class="font-medium">Resolution:</span> ${error.resolved ? "Resolved" : "Open"}</p>
+          <p class="rounded-lg bg-slate-50 p-3 font-mono text-xs text-slate-700 dark:bg-slate-900 dark:text-slate-300">${error.fullMessage}</p>
+        `;
+      }
+
+      function resolveError(errorId) {
+        const error = data.errors.find((entry) => entry.id === errorId);
+        if (!error) return;
+        error.resolved = true;
+        renderErrorsTable();
+      }
+
+      function runDataIntegrityChecks() {
+        data.contracts.forEach((contract) => {
+          if (!getUserById(contract.clientId) || !getAgentById(contract.agentId)) {
+            console.warn("Contract reference mismatch", contract.id);
+          }
+        });
+
+        data.errors.forEach((error) => {
+          if (!getAgentById(error.agentId)) {
+            console.warn("Error reference mismatch", error.id);
+          }
+        });
+      }
+
+      document.addEventListener("click", (event) => {
+        const pageLink = event.target.closest("[data-page-link]");
+        if (pageLink) {
+          event.preventDefault();
+          navigate(pageLink.dataset.page);
+          return;
+        }
+
+        const dropdownTrigger = event.target.closest("[data-dropdown-trigger]");
+        if (dropdownTrigger) {
+          event.preventDefault();
+          openDropdown(dropdownTrigger.dataset.dropdownTrigger);
+          return;
+        }
+
+        const menu = event.target.closest("[data-dropdown-menu]");
+        if (!menu) closeDropdown();
+
+        const accordionTrigger = event.target.closest("[data-accordion-trigger]");
+        if (accordionTrigger) {
+          toggleAccordion(accordionTrigger.dataset.accordionTrigger);
+          return;
+        }
+
+        const closeModalTrigger = event.target.closest("[data-close-modal]");
+        if (closeModalTrigger) {
+          closeModal();
+          return;
+        }
+
+        const actionButton = event.target.closest("[data-action]");
+        if (!actionButton) return;
+
+        const action = actionButton.dataset.action;
+        const id = actionButton.dataset.id;
+
+        if (action === "view-user") {
+          populateUserModal(id);
+          openModal("modal-user-detail");
+        }
+        if (action === "delete-user") {
+          console.log("Delete user requested", id);
+          closeDropdown();
+        }
+        if (action === "configure-agent") {
+          populateAgentModal(id);
+          openModal("modal-agent-configure");
+        }
+        if (action === "delete-agent") {
+          console.log("Delete agent requested", id);
+          closeDropdown();
+        }
+        if (action === "view-skill") {
+          populateSkillModal(id);
+          openModal("modal-skill-detail");
+        }
+        if (action === "delete-skill") {
+          console.log("Delete skill requested", id);
+          closeDropdown();
+        }
+        if (action === "view-contract") {
+          populateContractModal(id);
+          openModal("modal-contract-detail");
+        }
+        if (action === "view-error") {
+          populateErrorModal(id);
+          openModal("modal-error-detail");
+        }
+        if (action === "resolve-error") {
+          resolveError(id);
+          closeDropdown();
+        }
+      });
+
+      $$('[data-modal-overlay]').forEach((overlay) => {
+        overlay.addEventListener("click", (event) => {
+          if (event.target === overlay) {
+            closeModal();
+          }
+        });
+      });
+
+      document.addEventListener("keydown", (event) => {
+        trapFocusInModal(event);
+        if (event.key === "Escape") {
+          closeDropdown();
+          closeModal();
+        }
+      });
+
+      $("#theme-toggle").addEventListener("click", toggleTheme);
+
+      $("#save-config-btn").addEventListener("click", () => {
+        if (!state.selectedAgentId) return;
+        const agent = getAgentById(state.selectedAgentId);
+        if (!agent) return;
+        agent.config = $("#agent-config-textarea").value;
+        console.log("Configuration saved", agent.id, agent.config);
+        closeModal();
+      });
+
+      initializeTheme();
+      renderAll();
+      navigate("dashboard");
+      runDataIntegrityChecks();
+    </script>
+  </body>
+</html>
