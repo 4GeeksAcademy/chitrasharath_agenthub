@@ -64,7 +64,7 @@
         class="fixed left-0 top-0 z-30 flex h-full w-16 flex-shrink-0 flex-col bg-slate-800 lg:w-60"
       >
         <div class="flex items-center justify-center gap-3 border-b border-slate-700 px-4 py-5 lg:justify-start">
-          <svg class="h-6 w-6 text-brand-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <svg class="h-6 w-6 flex-shrink-0 overflow-visible text-brand-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
             <path
               stroke-linecap="round"
               stroke-linejoin="round"
@@ -192,16 +192,16 @@
             id="theme-toggle"
             type="button"
             aria-label="Toggle dark mode"
-            class="rounded-md p-2 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-700 dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-slate-200"
+            class="inline-flex h-10 w-10 items-center justify-center rounded-md p-2 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-700 dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-slate-200"
           >
-            <svg id="icon-sun" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <svg id="icon-sun" class="h-5 w-5 overflow-visible" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
               <path
                 stroke-linecap="round"
                 stroke-linejoin="round"
                 d="M12 3v2.25M12 18.75V21M4.72 4.72l1.59 1.59M17.69 17.69l1.59 1.59M3 12h2.25M18.75 12H21M4.72 19.28l1.59-1.59M17.69 6.31l1.59-1.59M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"
               ></path>
             </svg>
-            <svg id="icon-moon" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <svg id="icon-moon" class="hidden h-5 w-5 overflow-visible" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
               <path
                 stroke-linecap="round"
                 stroke-linejoin="round"
@@ -223,7 +223,7 @@
                 Weekly Activity Chart
               </h2>
               <div
-                class="flex min-h-60 items-center justify-center rounded-lg border-2 border-dashed border-slate-300 bg-slate-50 text-center dark:border-slate-600 dark:bg-slate-900/50"
+                class="flex min-h-60 items-center justify-center rounded-lg border-2 border-dashed border-slate-300 bg-slate-50 bg-[linear-gradient(to_right,rgba(148,163,184,0.14)_1px,transparent_1px),linear-gradient(to_bottom,rgba(148,163,184,0.14)_1px,transparent_1px)] bg-[size:22px_22px] text-center dark:border-slate-600 dark:bg-slate-800/50 dark:bg-[linear-gradient(to_right,rgba(148,163,184,0.12)_1px,transparent_1px),linear-gradient(to_bottom,rgba(148,163,184,0.12)_1px,transparent_1px)]"
               >
                 <p class="text-sm uppercase tracking-[0.2em] text-slate-400 dark:text-slate-500">Weekly activity chart</p>
               </div>
@@ -231,7 +231,7 @@
           </section>
 
           <section data-page="user-management" class="hidden">
-            <div class="overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800">
+            <div class="overflow-visible rounded-xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800">
               <table class="w-full table-fixed text-sm">
                 <thead class="bg-slate-50 dark:bg-slate-900/50">
                   <tr>
@@ -248,7 +248,7 @@
           </section>
 
           <section data-page="agent-management" class="hidden">
-            <div class="overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800">
+            <div class="overflow-visible rounded-xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800">
               <table class="w-full table-fixed text-sm">
                 <thead class="bg-slate-50 dark:bg-slate-900/50">
                   <tr>
@@ -269,7 +269,7 @@
           </section>
 
           <section data-page="agent-contracts" class="hidden">
-            <div class="overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800">
+            <div class="overflow-visible rounded-xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800">
               <table class="w-full table-fixed text-sm">
                 <thead class="bg-slate-50 dark:bg-slate-900/50">
                   <tr>
@@ -288,7 +288,7 @@
           </section>
 
           <section data-page="error-log" class="hidden">
-            <div class="overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800">
+            <div class="overflow-visible rounded-xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800">
               <table class="w-full table-fixed text-sm">
                 <thead class="bg-slate-50 dark:bg-slate-900/50">
                   <tr>
@@ -391,8 +391,8 @@
         metrics: {
           totalRevenue: "$45,180",
           discountLosses: "$3,140",
-          activeAgents: 14,
-          failingAgents: 3,
+          activeAgents: 2,
+          failingAgents: 1,
         },
         users: [
           {
@@ -492,7 +492,7 @@
             id: "agent-cipher",
             name: "Cipher",
             ownerId: "user-marcus",
-            status: "Degraded",
+            status: "Failing",
             skills: ["Code Review", "Bug Detection"],
             config: '{\n  "model_version": "v2.9",\n  "temperature": 0.1,\n  "max_tokens": 2200,\n  "lint_mode": "strict",\n  "security_ruleset": "enterprise"\n}',
           },
@@ -508,7 +508,7 @@
             id: "agent-vertex",
             name: "Vertex",
             ownerId: "user-joel",
-            status: "Offline",
+            status: "Inactive",
             skills: ["Data Analysis", "Forecasting"],
             config: '{\n  "model_version": "v1.8",\n  "temperature": 0.3,\n  "max_tokens": 2400,\n  "forecast_window_days": 30,\n  "seasonality": true\n}',
           },
@@ -650,8 +650,7 @@
         Active: "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400",
         Inactive: "bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-400",
         Pending: "bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400",
-        Degraded: "bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400",
-        Offline: "bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-300",
+        Failing: "bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400",
         Runtime: "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400",
         Timeout: "bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400",
         "Auth Failure": "bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400",
@@ -665,8 +664,7 @@
         Active: "bg-green-500",
         Inactive: "bg-slate-400",
         Pending: "bg-amber-500",
-        Degraded: "bg-orange-500",
-        Offline: "bg-slate-500",
+        Failing: "bg-orange-500",
         Runtime: "bg-red-500",
         Timeout: "bg-orange-500",
         "Auth Failure": "bg-yellow-500",
@@ -708,7 +706,7 @@
 
       function renderDashboard() {
         const activeAgents = data.agents.filter((agent) => agent.status === "Active").length;
-        const failingAgents = data.agents.filter((agent) => ["Degraded", "Offline"].includes(agent.status)).length;
+        const failingAgents = data.agents.filter((agent) => agent.status === "Failing").length;
         const metrics = [
           {
             label: "Total Revenue",
@@ -805,7 +803,7 @@
         grid.innerHTML = data.skills
           .map((skill) => {
             const relatedAgents = data.agents.filter((agent) => agent.skills.includes(skill.name));
-            return `<article class="group relative rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-800">
+            return `<article data-skill-card="${skill.id}" class="group relative rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-800">
               <div class="mb-3">
                 <svg class="h-8 w-8 text-brand-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-1.813-2.846a4.5 4.5 0 01-2.146-2.146L2.25 12l2.846-1.813a4.5 4.5 0 012.146-2.146L9 5.25l.813 2.846a4.5 4.5 0 012.146 2.146L14.75 12l-2.846 1.813a4.5 4.5 0 01-2.091 2.091z"></path>
@@ -815,7 +813,7 @@
               <p class="mb-3 text-xs leading-relaxed text-slate-500 dark:text-slate-400">${skill.description}</p>
               <p class="text-xs font-medium text-brand-500">Enabled Agents: ${relatedAgents.length}</p>
 
-              <span role="tooltip" class="pointer-events-none absolute left-0 top-full z-50 mt-3 w-64 rounded-lg bg-slate-900 px-3 py-2 text-xs leading-relaxed text-white opacity-0 shadow-lg transition-opacity duration-200 group-hover:opacity-100 dark:bg-slate-700">
+              <span data-skill-tooltip="${skill.id}" role="tooltip" class="pointer-events-none absolute bottom-full left-0 z-50 mb-3 w-64 rounded-lg bg-slate-900 px-3 py-2 text-xs leading-relaxed text-white opacity-0 shadow-lg transition-opacity duration-200 group-hover:opacity-100 dark:bg-slate-700">
                 ${skill.tooltip}
                 <span class="absolute -top-1 left-5 h-2 w-2 rotate-45 bg-slate-900 dark:bg-slate-700"></span>
               </span>
@@ -1049,6 +1047,25 @@
         icon.classList.toggle("rotate-180", willOpen);
       }
 
+      function updateSkillTooltipPlacement(skillId) {
+        const tooltip = document.querySelector(`[data-skill-tooltip="${skillId}"]`);
+        if (!tooltip) return;
+
+        const topbar = document.getElementById("topbar");
+        const topbarBottom = topbar ? topbar.getBoundingClientRect().bottom : 0;
+
+        tooltip.classList.remove("top-full", "mt-3");
+        tooltip.classList.add("bottom-full", "mb-3");
+
+        const rect = tooltip.getBoundingClientRect();
+        const hasRoomAbove = rect.top >= topbarBottom + 8;
+
+        if (!hasRoomAbove) {
+          tooltip.classList.remove("bottom-full", "mb-3");
+          tooltip.classList.add("top-full", "mt-3");
+        }
+      }
+
       function populateUserModal(userId) {
         const user = getUserById(userId);
         if (!user) return;
@@ -1230,6 +1247,18 @@
           closeDropdown();
           closeModal();
         }
+      });
+
+      document.addEventListener("mouseover", (event) => {
+        const skillCard = event.target.closest("[data-skill-card]");
+        if (!skillCard) return;
+        updateSkillTooltipPlacement(skillCard.dataset.skillCard);
+      });
+
+      document.addEventListener("focusin", (event) => {
+        const skillCard = event.target.closest("[data-skill-card]");
+        if (!skillCard) return;
+        updateSkillTooltipPlacement(skillCard.dataset.skillCard);
       });
 
       $("#theme-toggle").addEventListener("click", toggleTheme);

@@ -142,6 +142,7 @@ tailwind.config = {
 
 - Dark/light mode toggle in the top bar must persist across page navigation, stored in `state.theme` and applied to `<html>`.
 - All action dropdowns must close when clicking anywhere outside the open dropdown.
+- Dropdown menus must remain fully visible in every row, including the bottom-most table rows; do not place dropdown menus inside overflow-clipping ancestors.
 - All modals must close when clicking the backdrop overlay outside the modal panel.
 - Active page must be visually indicated in the sidebar at all times.
 - Hardcoded data must be consistent. User names, agent names, contract clients, and related entities must refer to the same records wherever they appear across pages.
@@ -188,8 +189,8 @@ tailwind.config = {
 | --- | --- | --- | --- |
 | Total Revenue | `$45,180` | `banknotes` | Sum of contract `Amount Paid` values after discount |
 | Discount Losses | `$3,140` | `tag` | Aggregate discount total applied across contracts |
-| Active Agents | `14` | `cpu-chip` | Dashboard metric card example in `implementation.md` |
-| Failing Agents | `3` | `exclamation-circle` | Dashboard metric card example in `implementation.md` |
+| Active Agents | `2` | `cpu-chip` | Count of agents with status `Active` in Agent Management |
+| Failing Agents | `1` | `exclamation-circle` | Count of agents with status `Failing` in Agent Management |
 
 ### Users
 
@@ -223,16 +224,15 @@ tailwind.config = {
 | Agent Name | Owner | Status | Skills |
 | --- | --- | --- | --- |
 | Nexus-7 | Aria Voss | Active | Data Analysis, Report Generation, Email Drafting |
-| Cipher | Marcus Delgado | Degraded | Code Review, Bug Detection |
+| Cipher | Marcus Delgado | Failing | Code Review, Bug Detection |
 | Lumina | Sofia Mendes | Active | Customer Support, Sentiment Analysis, Ticket Routing |
-| Vertex | Joel Tran | Offline | Data Analysis, Forecasting |
+| Vertex | Joel Tran | Inactive | Data Analysis, Forecasting |
 
 ### Agent Status Values
 
 - `Active`
-- `Idle`
-- `Degraded`
-- `Offline`
+- `Inactive`
+- `Failing`
 
 ### Agent Configuration Data
 
@@ -277,6 +277,154 @@ tailwind.config = {
 - `Lumina` is owned by `Sofia Mendes` and appears in Agent Management, Agent Contracts, and Error Log.
 - `Vertex` is owned by `Joel Tran` and appears in Agent Management, Agent Contracts, and Error Log.
 - `Data Analysis`, `Customer Support`, `Code Review`, and `Report Generation` are the four named skills defined on the Skills page in `implementation.md`.
+
+### JSON Models for Hardcoded Data
+
+Use the following models as the canonical data contract for the in-file hardcoded dataset.
+
+```json
+{
+  "metrics": {
+    "totalRevenue": "string",
+    "discountLosses": "string",
+    "activeAgents": "number",
+    "failingAgents": "number"
+  },
+  "users": [
+    {
+      "id": "string",
+      "name": "string",
+      "email": "string",
+      "plan": "Enterprise | Pro | Starter",
+      "status": "Active | Inactive | Pending",
+      "joinDate": "YYYY-MM-DD",
+      "lastActive": "YYYY-MM-DD"
+    }
+  ],
+  "skills": [
+    {
+      "id": "string",
+      "name": "string",
+      "description": "string",
+      "tooltip": "string",
+      "agentCount": "number",
+      "createdDate": "YYYY-MM-DD"
+    }
+  ],
+  "agents": [
+    {
+      "id": "string",
+      "name": "string",
+      "ownerId": "users[].id",
+      "status": "Active | Inactive | Failing",
+      "skills": ["string"],
+      "config": "string (JSON-like text block)"
+    }
+  ],
+  "contracts": [
+    {
+      "id": "string",
+      "contractRef": "CTR-YYYY-###",
+      "clientId": "users[].id",
+      "agentId": "agents[].id",
+      "skills": ["string"],
+      "startDate": "YYYY-MM-DD",
+      "endDate": "YYYY-MM-DD",
+      "amountPaid": "$#,###",
+      "status": "Active | Completed | Suspended"
+    }
+  ],
+  "errors": [
+    {
+      "id": "string",
+      "timestamp": "YYYY-MM-DD HH:mm:ss",
+      "agentId": "agents[].id",
+      "errorType": "Runtime | Timeout | Auth Failure | Data Error | Rate Limit | Config Error",
+      "shortDescription": "string",
+      "fullMessage": "string",
+      "taskId": "string",
+      "resolved": "boolean"
+    }
+  ]
+}
+```
+
+Canonical implementation shape in JavaScript:
+
+```js
+const data = {
+  metrics: {
+    totalRevenue: "$45,180",
+    discountLosses: "$3,140",
+    activeAgents: 2,
+    failingAgents: 1,
+  },
+  users: [
+    {
+      id: "user-aria",
+      name: "Aria Voss",
+      email: "aria.voss@techlane.io",
+      plan: "Enterprise",
+      status: "Active",
+      joinDate: "2024-10-03",
+      lastActive: "2025-06-13",
+    }
+  ],
+  skills: [
+    {
+      id: "skill-data-analysis",
+      name: "Data Analysis",
+      description: "Processes structured data and extracts actionable insights",
+      tooltip: "A skill that enables an agent to ingest CSV, JSON, or database-sourced data and produce trend summaries, anomaly flags, and structured insight reports.",
+      agentCount: 2,
+      createdDate: "2024-09-10",
+    }
+  ],
+  agents: [
+    {
+      id: "agent-nexus-7",
+      name: "Nexus-7",
+      ownerId: "user-aria",
+      status: "Active",
+      skills: ["Data Analysis", "Report Generation", "Email Drafting"],
+      config: "{ ... }",
+    }
+  ],
+  contracts: [
+    {
+      id: "contract-1",
+      contractRef: "CTR-2025-001",
+      clientId: "user-aria",
+      agentId: "agent-nexus-7",
+      skills: ["Data Analysis", "Report Generation"],
+      startDate: "2025-01-15",
+      endDate: "2025-07-15",
+      amountPaid: "$11,600",
+      status: "Active",
+    }
+  ],
+  errors: [
+    {
+      id: "err-1",
+      timestamp: "2025-06-14 08:32:11",
+      agentId: "agent-cipher",
+      errorType: "Runtime",
+      shortDescription: "Unhandled exception during code review task execution",
+      fullMessage: "TypeError: ...",
+      taskId: "tsk-88912",
+      resolved: false,
+    }
+  ],
+};
+```
+
+Validation rules:
+
+- `ownerId`, `clientId`, and `agentId` must reference existing records.
+- Agent status values are limited to `Active`, `Inactive`, and `Failing`.
+- User status values are limited to `Active`, `Inactive`, and `Pending`.
+- `agentCount` in skills should match the number of agents that include that skill in `agents[].skills`.
+- Dashboard `activeAgents` and `failingAgents` must match counts derived from `agents[].status`.
 
 ## Implementation Context
 
@@ -355,6 +503,7 @@ Cross-page consistency is guaranteed because all pages read from the same `data`
 - Position: `absolute`, anchored to the triggering ellipsis button via `relative` on the row container.
 - Visibility: toggled by adding or removing `hidden`.
 - Close on outside click: a `document` click listener checks if the click target is outside `state.openDropdown`; if so, closes it.
+- Ancestor overflow rule: dropdown ancestors (table wrappers, rows, and cells) must not use `overflow-hidden` in a way that clips the menu. Use `overflow-visible` on the table shell or render dropdowns in a portal layer when clipping cannot be avoided.
 
 #### Modal
 
@@ -403,7 +552,10 @@ The sidebar toggle at tablet width is controlled by a CSS class swap on `<aside 
   - Dropdown menus: `z-40`
   - Modal backdrop: `z-50`
   - Modal panel: `z-60`
+- Skills tooltip layering rule: tooltip must always render above the sticky topbar and above surrounding cards/rows.
 - Tooltip on the Skills page is implemented with a `<span role="tooltip">` inside a `group` container and becomes visible via `group-hover:opacity-100` transition.
+- Tooltip container must not be clipped by ancestor overflow. Avoid placing the tooltip inside an ancestor with `overflow-hidden` (or use a tooltip portal appended near the end of `<body>` when needed).
+- Tooltip placement must support fallback: default to `bottom-full` but switch to `top-full` when there is insufficient space above (for example, cards near the sticky header).
 
 ## Vision to Spec
 
@@ -576,6 +728,12 @@ The sidebar toggle at tablet width is controlled by a CSS class swap on `<aside 
 </header>
 ```
 
+**Icon rendering requirement:**
+
+- The theme toggle icon must render fully without clipping in both modes.
+- Use a fixed icon button box (`h-10 w-10` recommended) and ensure icon SVGs are not clipped (`overflow-visible` on the SVG where needed).
+- Validate visually at desktop and tablet widths that no icon edge is truncated.
+
 #### Dashboard Page
 
 **Metric Cards Row:**
@@ -605,8 +763,8 @@ The sidebar toggle at tablet width is controlled by a CSS class swap on `<aside 
 | --- | --- | --- | --- |
 | Total Revenue | `banknotes` | `$45,180` | `text-brand-500` |
 | Discount Losses | `tag` | `$3,140` | `text-orange-500` |
-| Active Agents | `cpu-chip` | `14` | `text-green-500` |
-| Failing Agents | `exclamation-circle` | `3` | `text-red-500` |
+| Active Agents | `cpu-chip` | `2` | `text-green-500` |
+| Failing Agents | `exclamation-circle` | `1` | `text-red-500` |
 
 The Weekly Activity Chart placeholder is a full-width `<div>` with a minimum height of `240px`, a dashed border, and centered placeholder text in muted color. Background uses a subtle repeating grid pattern achieved via Tailwind's `bg-slate-50 dark:bg-slate-800/50`.
 
@@ -654,7 +812,7 @@ The Weekly Activity Chart placeholder is a full-width `<div>` with a minimum hei
 
 #### Agent Management Page
 
-**Suggested Agent Status Values:** `Active`, `Idle`, `Degraded`, `Offline`
+**Suggested Agent Status Values:** `Active`, `Inactive`, `Failing`
 
 **Table Component:**
 
@@ -687,9 +845,9 @@ The Weekly Activity Chart placeholder is a full-width `<div>` with a minimum hei
 | Name | Owner | Status | Skills |
 | --- | --- | --- | --- |
 | Nexus-7 | Aria Voss | Active | Data Analysis, Report Generation, Email Drafting |
-| Cipher | Marcus Delgado | Degraded | Code Review, Bug Detection |
+| Cipher | Marcus Delgado | Failing | Code Review, Bug Detection |
 | Lumina | Sofia Mendes | Active | Customer Support, Sentiment Analysis, Ticket Routing |
-| Vertex | Joel Tran | Offline | Data Analysis, Forecasting |
+| Vertex | Joel Tran | Inactive | Data Analysis, Forecasting |
 
 **Configure modal content:**
 
@@ -831,6 +989,66 @@ The Weekly Activity Chart placeholder is a full-width `<div>` with a minimum hei
 - Affected task ID
 - Resolution status
 
+## Acceptance Criteria
+
+The implementation is accepted only when all conditions below are verifiably true in the running website.
+
+### A. Application Structure
+
+- The app renders as a single-page application in one `index.html` file with six sections: Dashboard, User Management, Agent Management, Skills, Agent Contracts, and Error Log.
+- The sidebar is persistent across all sections and always shows the active page state.
+- The topbar always shows the correct page title for the currently selected section.
+- Only one page section is visible at a time; non-active sections are hidden.
+
+### B. Data Integrity and Cross-Page Consistency
+
+- Hardcoded data is defined once in a shared in-memory object and reused across all pages.
+- Agent references in Contracts and Error Log resolve to existing agent records in Agent Management.
+- Skills shown on Skills page are consistent with skills assigned in Agent Management and Contracts.
+- Dashboard `Active Agents` equals count of agents with status `Active`.
+- Dashboard `Failing Agents` equals count of agents with status `Failing`.
+
+### C. Interactive Behavior
+
+- Sidebar navigation switches pages without full page reload.
+- The theme toggle switches light/dark mode and persists after page navigation and browser refresh.
+- Theme icon (sun/moon) remains synchronized with the current theme state.
+- Every row action menu opens from the ellipsis button and closes when clicking outside.
+- Row action menus remain fully visible for bottom-most rows and are not clipped by table containers.
+- User `View Detail` opens a modal with the selected user data.
+- Agent `Configure` opens a modal with selected agent name and prefilled configuration text.
+- Skill `View detail` opens a modal with selected skill details and related agents.
+- Contract `View detail` opens a modal with selected contract details.
+- Error `View detail` opens a modal with selected error details.
+- Error `Mark as resolved` updates that row to resolved state (resolved badge and visual resolved treatment).
+- Modals close via close button, Escape key, and clicking the backdrop outside the panel.
+- Modal focus remains trapped within the open modal while tabbing.
+- Agent skills accordion toggles open/closed state and updates `aria-expanded` accordingly.
+- Skills tooltip appears on hover/focus, renders above surrounding UI, and flips position when space is insufficient.
+
+### D. Responsive and Layout Behavior
+
+- Desktop layout (`>=1024px`) shows full-width sidebar with labels.
+- Tablet layout (`768-1023px`) shows collapsed icon-only sidebar rail.
+- Main content area remains scrollable independently beneath the sticky topbar.
+- Tables remain usable at tablet width with specified conditional column visibility.
+
+### E. Accessibility and Semantics
+
+- All icon-only interactive controls include meaningful `aria-label` values.
+- Sidebar navigation uses semantic `<nav>` and an accessible navigation label.
+- Active navigation link exposes `aria-current="page"`.
+- Modal containers expose dialog semantics (`role="dialog"` and `aria-modal="true"`).
+- Status is conveyed by both text and color; color is not the sole indicator.
+
+### F. Visual and Styling Compliance
+
+- Tailwind CDN load order is correct: CDN script first, then `tailwind.config`.
+- No inline `style` attributes are used.
+- All required tokens (brand, surface, status, fonts) are defined in Tailwind config.
+- Status badges use the documented status color mappings.
+- Dropdown, tooltip, topbar, sidebar, and modal layering respects specified z-index order.
+
 ## Build Process
 
 > Written from the perspective of the front-end developer.
@@ -859,6 +1077,7 @@ These requirements apply regardless of whether execution is staged or combined.
 - Theme toggle action must call the same theme-application helper and then persist the selected theme.
 - On startup, load saved theme from `localStorage` and apply it before initial render.
 - Topbar icon state (sun/moon), `state.theme`, and `<html class="dark">` must remain synchronized after every toggle.
+- Theme icon rendering must remain fully visible after every toggle, with no clipping or truncation at any icon edge.
 - Verify dark mode styles are generated by Tailwind Play CDN by using the prescribed script order in this spec.
 - Reliability test: toggle theme on any page, navigate across all six pages, refresh browser, and confirm theme is preserved and visually consistent.
 
@@ -971,7 +1190,7 @@ Each modal includes a backdrop div, panel div, title `<h2>`, content `<div>`, an
 
 #### 2.2 Content Population
 
-- [ ] Dashboard metric cards show correct values from data. Active agent count equals agents with status `Active`; failing equals agents with status `Degraded` or `Offline`.
+- [ ] Dashboard metric cards show correct values from data. Active agent count equals agents with status `Active`; failing equals agents with status `Failing`.
 - [ ] User Management table rows populated with all 5 users from `data.users`
 - [ ] Agent Management rows populated with all 4 agents; owner column resolves `ownerId` to user name via lookup
 - [ ] Skills cards populated with all 4 skills; agent count shown correctly
@@ -1038,7 +1257,7 @@ Each modal includes a backdrop div, panel div, title `<h2>`, content `<div>`, an
 
 #### 3.6 Table Styling
 
-- [ ] Table wrapper uses `bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden`
+- [ ] Table wrapper uses `bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl overflow-visible` so row action menus are not clipped
 - [ ] `<table>` uses `w-full table-fixed text-sm`
 - [ ] `<thead>` uses `bg-slate-50 dark:bg-slate-900/50`
 - [ ] `<th>` uses `px-4 py-3 text-left text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider`
@@ -1078,8 +1297,9 @@ Each modal includes a backdrop div, panel div, title `<h2>`, content `<div>`, an
 - [ ] Skill name uses `text-sm font-semibold text-slate-900 dark:text-slate-100 mb-1`
 - [ ] Skill description uses `text-xs text-slate-500 dark:text-slate-400 mb-3 leading-relaxed`
 - [ ] Agents count uses `text-xs font-medium text-brand-500`
-- [ ] Tooltip uses `absolute bottom-full left-0 mb-2 w-64 bg-slate-900 dark:bg-slate-700 text-white text-xs rounded-lg px-3 py-2 shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-10 leading-relaxed`
+- [ ] Tooltip uses `absolute bottom-full left-0 mb-2 w-64 bg-slate-900 dark:bg-slate-700 text-white text-xs rounded-lg px-3 py-2 shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-50 leading-relaxed` (must be above sticky topbar)
 - [ ] Tooltip arrow is achieved via `before:` pseudo-class or a small triangle div element
+- [ ] Add placement fallback for cards near the top of the viewport: apply a `top-full mt-2` variant (and remove `bottom-full mb-2`) when showing above would overlap the topbar or viewport edge
 
 #### 3.11 Accordion Styling
 
